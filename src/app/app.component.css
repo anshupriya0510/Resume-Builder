@@ -1,0 +1,37 @@
+/* app.component.css — ResumeCraft Root Layout */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 54px;
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
+  flex-shrink: 0;
+  z-index: 10;
+}
+.header-brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon { font-size: 1.2rem; color: var(--clr-accent); }
+.brand-name { font-size: 1rem; font-weight: 800; color: var(--clr-text); letter-spacing: -0.02em; }
+.brand-tag  { font-size: 0.7rem; color: var(--clr-muted); padding: 2px 8px; background: var(--clr-surface-2); border-radius: 20px; border: 1px solid var(--clr-border); }
+
+/* Three-column workspace */
+.workspace {
+  display: grid;
+  grid-template-columns: 400px 1fr 260px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.panel { height: 100%; overflow: hidden; }
+.panel--editor  { border-right: 1px solid var(--clr-border); background: var(--clr-surface); }
+.panel--preview { background: var(--clr-preview-bg); }
+.panel--metrics { border-left: 1px solid var(--clr-border); background: var(--clr-surface); overflow-y: auto; }

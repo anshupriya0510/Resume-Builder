@@ -1,0 +1,77 @@
+.metrics-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  height: 100%;
+}
+
+/* ATS Ring Card */
+.ats-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+}
+.ats-ring-wrap { position: relative; flex-shrink: 0; }
+.ats-ring { display: block; }
+.ats-score-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.ats-number { font-size: 1.3rem; font-weight: 800; color: var(--clr-text); }
+.ats-denom  { font-size: 0.62rem; color: var(--clr-muted); }
+
+.ats-info { display: flex; flex-direction: column; gap: 6px; }
+.ats-label { font-size: 0.72rem; font-weight: 600; color: var(--clr-label); text-transform: uppercase; letter-spacing: 0.05em; }
+.strength-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* Completion */
+.completion-card { padding: 14px; background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius-lg); }
+.completion-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.completion-label  { font-size: 0.75rem; font-weight: 600; color: var(--clr-label); }
+.completion-pct    { font-size: 0.85rem; font-weight: 700; color: var(--clr-text); }
+.completion-track  { height: 6px; background: var(--clr-border); border-radius: 4px; overflow: hidden; }
+.completion-fill   { height: 100%; border-radius: 4px; transition: width 0.5s ease, background 0.4s; }
+
+/* Stats row */
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat-box {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 6px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.stat-value { font-size: 1.1rem; font-weight: 800; color: var(--clr-text); line-height: 1; }
+.stat-value small { font-size: 0.6rem; font-weight: 600; color: var(--clr-muted); margin-left: 1px; }
+.stat-label { font-size: 0.65rem; color: var(--clr-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Keyword chips */
+.kw-section { padding: 12px 14px; background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius-lg); }
+.kw-title   { font-size: 0.75rem; font-weight: 600; color: var(--clr-label); margin-bottom: 8px; }
+.kw-chips   { display: flex; flex-wrap: wrap; gap: 5px; }
+.kw-chip {
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.kw-chip--found   { background: #dcfce7; color: #16a34a; }
+.kw-chip--missing { background: #fef3c7; color: #92400e; }

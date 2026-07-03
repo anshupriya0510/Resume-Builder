@@ -1,0 +1,31 @@
+/* Education — mirrors experience card styles */
+.edu-list { display: flex; flex-direction: column; gap: 10px; }
+.edu-card { border: 1.5px solid var(--clr-border); border-radius: var(--radius); overflow: hidden; }
+.edu-card--open { border-color: var(--clr-accent); box-shadow: 0 0 0 3px var(--clr-accent-ring); }
+.edu-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; cursor: pointer; background: var(--clr-surface); user-select: none;
+  transition: background 0.15s;
+}
+.edu-card-header:hover { background: var(--clr-surface-2); }
+.edu-summary { display: flex; flex-direction: column; gap: 2px; }
+.edu-school  { font-size: 0.88rem; font-weight: 600; color: var(--clr-text); }
+.edu-degree  { font-size: 0.78rem; color: var(--clr-muted); }
+.edu-actions { display: flex; align-items: center; gap: 8px; }
+.chevron { font-size: 1.2rem; color: var(--clr-muted); transition: transform 0.2s ease; display: inline-block; }
+.chevron--open { transform: rotate(90deg); }
+.edu-card-body { padding: 16px; border-top: 1px solid var(--clr-border); background: var(--clr-input-bg); animation: fadeBody 0.2s ease; }
+@keyframes fadeBody { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field.full  { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 0.75rem; font-weight: 600; color: var(--clr-label); }
+.field input, .field select {
+  padding: 9px 12px; border: 1.5px solid var(--clr-border); border-radius: var(--radius);
+  font-size: 0.88rem; font-family: inherit; background: var(--clr-surface); color: var(--clr-text); outline: none; transition: border-color 0.2s;
+}
+.field input:focus, .field select:focus { border-color: var(--clr-accent); box-shadow: 0 0 0 3px var(--clr-accent-ring); }
+.btn-icon-sm { width: 24px; height: 24px; border: none; border-radius: 4px; background: var(--clr-surface-2); color: var(--clr-muted); font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s, color 0.15s; }
+.btn-icon-sm:hover { background: #fee2e2; color: var(--clr-danger); }
+.btn-add-entry { padding: 10px; border: 1.5px dashed var(--clr-border); border-radius: var(--radius); background: none; color: var(--clr-accent); font-size: 0.85rem; font-weight: 600; font-family: inherit; cursor: pointer; width: 100%; transition: border-color 0.2s, background 0.2s; }
+.btn-add-entry:hover { border-color: var(--clr-accent); background: var(--clr-accent-ring); }

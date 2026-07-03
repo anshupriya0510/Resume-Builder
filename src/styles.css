@@ -1,0 +1,61 @@
+/* styles.css — ResumeCraft Global Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* ── Design Tokens ─────────────────────────────────────────────── */
+:root {
+  /* Colors */
+  --clr-bg:         #f8fafc;
+  --clr-surface:    #ffffff;
+  --clr-surface-2:  #f1f5f9;
+  --clr-preview-bg: #e9eef5;
+  --clr-input-bg:   #ffffff;
+  --clr-border:     #e2e8f0;
+  --clr-text:       #0f172a;
+  --clr-label:      #475569;
+  --clr-muted:      #94a3b8;
+  --clr-accent:     #6366f1;
+  --clr-accent-ring:rgba(99,102,241,0.12);
+  --clr-danger:     #ef4444;
+  --clr-warn:       #f59e0b;
+  --clr-success:    #22c55e;
+
+  /* Radii */
+  --radius:    6px;
+  --radius-lg: 10px;
+
+  /* Font */
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* ── Resets ────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Print ─────────────────────────────────────────────────────── */
+@media print {
+  .app-header,
+  .panel--editor,
+  .panel--metrics,
+  .preview-toolbar { display: none !important; }
+
+  .workspace { display: block !important; }
+  .panel--preview {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+}

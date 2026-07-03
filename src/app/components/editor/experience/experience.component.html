@@ -1,0 +1,91 @@
+<div class="exp-list">
+  @for (ctrl of experienceArray.controls; track trackByIndex($index)) {
+    <div class="exp-card" [class.exp-card--open]="expandedIndex() === $index">
+
+      <!-- Card Header (always visible) -->
+      <div class="exp-card-header" (click)="toggle($index)">
+        <div class="exp-card-summary">
+          <span class="exp-role">
+            {{ getGroup($index).get('role')?.value || 'New Position' }}
+          </span>
+          <span class="exp-company">
+            {{ getGroup($index).get('company')?.value || 'Company Name' }}
+          </span>
+        </div>
+        <div class="exp-card-actions">
+          @if (experienceArray.length > 1) {
+            <button type="button" class="btn-icon-sm btn-danger"
+              (click)="$event.stopPropagation(); rs.removeExperience($index)"
+              title="Remove">✕</button>
+          }
+          <span class="chevron" [class.chevron--open]="expandedIndex() === $index">›</span>
+        </div>
+      </div>
+
+      <!-- Expanded Body -->
+      @if (expandedIndex() === $index) {
+        <div class="exp-card-body" [formGroup]="getGroup($index)">
+          <div class="field-grid">
+            <div class="field">
+              <label [for]="'role-' + $index">Job Title</label>
+              <input [id]="'role-' + $index" type="text" formControlName="role" placeholder="Software Engineer" />
+            </div>
+            <div class="field">
+              <label [for]="'company-' + $index">Company</label>
+              <input [id]="'company-' + $index" type="text" formControlName="company" placeholder="Acme Corp" />
+            </div>
+            <div class="field">
+              <label [for]="'loc-' + $index">Location</label>
+              <input [id]="'loc-' + $index" type="text" formControlName="location" placeholder="San Francisco, CA" />
+            </div>
+            <div class="field dates-field">
+              <label>Duration</label>
+              <div class="dates-row">
+                <input type="month" formControlName="startDate" />
+                @if (!getGroup($index).get('current')?.value) {
+                  <span class="dates-sep">→</span>
+                  <input type="month" formControlName="endDate" />
+                } @else {
+                  <span class="present-badge">Present</span>
+                }
+              </div>
+              <label class="checkbox-label">
+                <input type="checkbox" formControlName="current" />
+                Currently working here
+              </label>
+            </div>
+          </div>
+
+          <!-- Bullet Points (nested FormArray) -->
+          <div class="bullets-section">
+            <label class="bullets-label">Key Achievements & Responsibilities</label>
+            <p class="bullets-hint">Start each bullet with an action verb. Include numbers when possible.</p>
+            @for (bullet of getBullets($index).controls; track $index) {
+              <div class="bullet-row">
+                <span class="bullet-dot">▸</span>
+                <input
+                  type="text"
+                  [formControl]="$any(bullet)"
+                  placeholder="Led development of X, resulting in Y% improvement..."
+                  class="bullet-input"
+                />
+                @if (getBullets($index).length > 1) {
+                  <button type="button" class="btn-icon-sm"
+                    (click)="rs.removeBullet($index, $index)"
+                    title="Remove bullet">✕</button>
+                }
+              </div>
+            }
+            <button type="button" class="btn-add-bullet" (click)="rs.addBullet($index)">
+              + Add bullet point
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <button type="button" class="btn-add-entry" (click)="rs.addExperience()">
+    + Add Work Experience
+  </button>
+</div>

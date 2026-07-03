@@ -1,0 +1,44 @@
+.summary-wrapper textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--clr-text);
+  background: var(--clr-input-bg);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.summary-wrapper textarea:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px var(--clr-accent-ring);
+}
+.textarea-wrap { position: relative; }
+.char-bar {
+  height: 3px;
+  background: var(--clr-border);
+  border-radius: 0 0 var(--radius) var(--radius);
+  overflow: hidden;
+}
+.char-fill { height: 100%; transition: width 0.3s ease, background 0.3s ease; }
+.char-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+.char-count { font-size: 0.75rem; font-weight: 600; transition: color 0.3s; }
+.char-tip   { font-size: 0.72rem; color: var(--clr-muted); }
+.writing-tips {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--clr-surface-2);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--clr-accent);
+}
+.tips-title { font-size: 0.78rem; font-weight: 600; color: var(--clr-accent); margin-bottom: 6px; }
+.writing-tips ul { padding-left: 16px; }
+.writing-tips li { font-size: 0.78rem; color: var(--clr-muted); line-height: 1.6; }

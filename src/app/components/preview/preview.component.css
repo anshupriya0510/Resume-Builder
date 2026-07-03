@@ -1,0 +1,181 @@
+.preview-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--clr-preview-bg);
+  overflow: hidden;
+}
+
+/* Toolbar */
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--clr-border);
+  background: var(--clr-surface);
+  flex-shrink: 0;
+}
+.preview-toolbar-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--clr-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.btn-download {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--clr-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-download:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-download:active { transform: translateY(0); }
+
+/* Paper */
+.paper {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 28px;
+  margin: 16px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.1), 0 1px 4px rgba(0,0,0,0.06);
+  font-family: 'Lora', 'Georgia', serif;
+  color: #1a1a2e;
+  min-height: 0;
+  scroll-behavior: smooth;
+}
+
+/* Resume Header */
+.resume-header { margin-bottom: 20px; }
+.resume-name {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.resume-tagline {
+  font-size: 0.9rem;
+  color: #6366f1;
+  font-weight: 500;
+  margin-bottom: 10px;
+  font-family: 'Inter', sans-serif;
+}
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.75rem;
+  color: #475569;
+  font-family: 'Inter', sans-serif;
+}
+.placeholder-text { color: #cbd5e1; }
+
+/* Sections */
+.resume-section { margin-bottom: 18px; }
+.section-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6366f1;
+  margin-bottom: 4px;
+}
+.section-rule {
+  height: 1.5px;
+  background: linear-gradient(to right, #6366f1, #e2e8f0);
+  margin-bottom: 10px;
+  border-radius: 2px;
+}
+
+/* Summary */
+.resume-summary { font-size: 0.87rem; line-height: 1.7; color: #334155; }
+
+/* Experience */
+.exp-entry { margin-bottom: 12px; }
+.exp-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+.exp-entry-role    { font-size: 0.9rem; font-weight: 700; color: #0f172a; font-family: 'Inter', sans-serif; }
+.exp-entry-company { font-size: 0.88rem; color: #475569; font-family: 'Inter', sans-serif; }
+.exp-entry-dates   { font-size: 0.75rem; color: #64748b; font-family: 'Inter', sans-serif; white-space: nowrap; }
+.exp-entry-location { font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px; font-family: 'Inter', sans-serif; }
+.exp-bullets { padding-left: 16px; margin-top: 5px; }
+.exp-bullets li {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #334155;
+  margin-bottom: 2px;
+}
+
+/* Education */
+.edu-entry { margin-bottom: 10px; }
+.edu-entry-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+.edu-school { font-size: 0.9rem; font-weight: 700; color: #0f172a; font-family: 'Inter', sans-serif; }
+.edu-degree { font-size: 0.85rem; color: #475569; font-family: 'Inter', sans-serif; }
+.edu-field  { font-size: 0.85rem; color: #64748b; font-family: 'Inter', sans-serif; }
+.edu-year   { font-size: 0.75rem; color: #64748b; font-family: 'Inter', sans-serif; }
+.edu-gpa    { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; font-family: 'Inter', sans-serif; }
+
+/* Skills */
+.skills-preview-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.skill-preview-chip {
+  padding: 3px 10px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #334155;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Projects */
+.proj-entry { margin-bottom: 10px; }
+.proj-entry-header { display: flex; justify-content: space-between; align-items: baseline; }
+.proj-name { font-size: 0.9rem; font-weight: 700; color: #0f172a; font-family: 'Inter', sans-serif; }
+.proj-url   { font-size: 0.75rem; color: #6366f1; font-family: 'Inter', sans-serif; }
+.proj-tech  { font-size: 0.75rem; color: #94a3b8; font-style: italic; margin-top: 1px; font-family: 'Inter', sans-serif; }
+.proj-desc  { font-size: 0.82rem; color: #334155; line-height: 1.6; margin-top: 3px; }
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  color: #94a3b8;
+  gap: 12px;
+}
+.empty-icon { font-size: 2.5rem; }
+.empty-state p { font-size: 0.87rem; line-height: 1.5; max-width: 280px; font-family: 'Inter', sans-serif; }
+
+/* ── Print Media Query ─────────────────────────────────────────── */
+@media print {
+  .preview-toolbar { display: none !important; }
+  .paper {
+    margin: 0;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 20px 24px;
+  }
+}

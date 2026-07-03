@@ -1,0 +1,45 @@
+<div class="skills-wrapper">
+  <!-- Skill chips -->
+  <div class="chips-grid">
+    @for (ctrl of skillsArray.controls; track $index) {
+      @if (getGroup($index).get('name')?.value) {
+        <div class="skill-chip" [style.border-color]="levelColor(getGroup($index).get('level')?.value)">
+          <span class="chip-name">{{ getGroup($index).get('name')?.value }}</span>
+          <select class="chip-level"
+            [formControl]="$any(getGroup($index).get('level'))"
+            [style.color]="levelColor(getGroup($index).get('level')?.value)">
+            @for (l of levels; track l) {
+              <option [value]="l">{{ l }}</option>
+            }
+          </select>
+          <button type="button" class="chip-remove" (click)="rs.removeSkill($index)" title="Remove">✕</button>
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Add skill input -->
+  <div class="skill-input-row">
+    <input
+      #skillInput
+      type="text"
+      class="skill-input"
+      placeholder="Type a skill & press Enter (e.g. TypeScript)"
+      [value]="newSkillName()"
+      (input)="newSkillName.set($any($event.target).value)"
+      (keydown)="onKeydown($event)"
+    />
+    <button type="button" class="btn-add-skill" (click)="addSkill()">Add</button>
+  </div>
+  <p class="skill-hint">Press <kbd>Enter</kbd> or <kbd>,</kbd> to add. Click level to change proficiency.</p>
+
+  <!-- Legend -->
+  <div class="level-legend">
+    @for (l of levels; track l) {
+      <span class="legend-item" [style.color]="levelColor(l)">
+        <span class="legend-dot" [style.background]="levelColor(l)"></span>
+        {{ l }}
+      </span>
+    }
+  </div>
+</div>

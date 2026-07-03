@@ -1,0 +1,44 @@
+<div class="section-form" [formGroup]="personal">
+  <div class="field-grid">
+    <div class="field full">
+      <label for="fullName">Full Name <span class="required">*</span></label>
+      <input id="fullName" type="text" formControlName="fullName" placeholder="e.g. Alex Johnson" />
+      @if (personal.get('fullName')?.invalid && personal.get('fullName')?.touched) {
+        <span class="field-error">Full name is required (min 2 characters)</span>
+      }
+    </div>
+
+    <div class="field full">
+      <label for="tagline">Professional Tagline</label>
+      <input id="tagline" type="text" formControlName="tagline" placeholder="e.g. Senior Software Engineer · Angular Expert" />
+    </div>
+
+    <div class="field">
+      <label for="email">Email <span class="required">*</span></label>
+      <input id="email" type="email" formControlName="email" placeholder="alex@example.com" />
+      @if (personal.get('email')?.invalid && personal.get('email')?.touched) {
+        <span class="field-error">Valid email is required</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" type="tel" formControlName="phone" placeholder="+1 (555) 000-0000" />
+    </div>
+
+    <div class="field">
+      <label for="location">Location</label>
+      <input id="location" type="text" formControlName="location" placeholder="San Francisco, CA" />
+    </div>
+
+    <div class="field">
+      <label for="linkedin">LinkedIn</label>
+      <input id="linkedin" type="text" formControlName="linkedin" placeholder="linkedin.com/in/alexjohnson" />
+    </div>
+
+    <div class="field">
+      <label for="website">Website / Portfolio</label>
+      <input id="website" type="text" formControlName="website" placeholder="alexjohnson.dev" />
+    </div>
+  </div>
+</div>

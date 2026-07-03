@@ -1,0 +1,29 @@
+<div class="summary-wrapper" [formGroup]="rs.form">
+  <div class="textarea-wrap">
+    <textarea
+      id="summary"
+      formControlName="summary"
+      placeholder="Write a compelling 2–4 sentence professional summary. Tip: mention your years of experience, core expertise, and biggest career achievement..."
+      rows="6"
+    ></textarea>
+    <div class="char-bar">
+      <div class="char-fill" [style.width.%]="charPct()" [style.background]="charColor()"></div>
+    </div>
+  </div>
+  <div class="char-meta">
+    <span class="char-count" [style.color]="charColor()">{{ charCount() }} / {{ charLimit }}</span>
+    <span class="char-tip">
+      @if (charCount() < 80) { ✏️ Too short — aim for 100–300 characters }
+      @else if (charCount() > 540) { ⚠️ Getting long — keep it punchy }
+      @else { ✅ Good length }
+    </span>
+  </div>
+  <div class="writing-tips">
+    <p class="tips-title">💡 Writing tips</p>
+    <ul>
+      <li>Start with your title + years of experience</li>
+      <li>Include 1–2 measurable achievements</li>
+      <li>End with what you're looking for</li>
+    </ul>
+  </div>
+</div>

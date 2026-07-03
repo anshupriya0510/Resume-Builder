@@ -1,0 +1,89 @@
+<div class="metrics-panel">
+
+  <!-- ── ATS Score Ring ─────────────────────────────── -->
+  <div class="ats-card">
+    <div class="ats-ring-wrap">
+      <svg class="ats-ring" width="88" height="88" viewBox="0 0 88 88">
+        <!-- Track -->
+        <circle cx="44" cy="44" [attr.r]="radius" fill="none" stroke="var(--clr-border)" stroke-width="7"/>
+        <!-- Progress arc -->
+        <circle
+          cx="44" cy="44" [attr.r]="radius"
+          fill="none"
+          [attr.stroke]="rs.strengthColor()"
+          stroke-width="7"
+          stroke-linecap="round"
+          [attr.stroke-dasharray]="circumference"
+          [attr.stroke-dashoffset]="circumference - (rs.atsScore() / 100) * circumference"
+          transform="rotate(-90 44 44)"
+          style="transition: stroke-dashoffset 0.6s ease, stroke 0.4s ease"
+        />
+      </svg>
+      <div class="ats-score-inner">
+        <span class="ats-number">{{ rs.atsScore() }}</span>
+        <span class="ats-denom">/100</span>
+      </div>
+    </div>
+    <div class="ats-info">
+      <p class="ats-label">ATS Score</p>
+      <span class="strength-badge" [style.background]="rs.strengthColor() + '22'" [style.color]="rs.strengthColor()">
+        {{ rs.strengthLabel() }}
+      </span>
+    </div>
+  </div>
+
+  <!-- ── Completion Bar ─────────────────────────────── -->
+  <div class="completion-card">
+    <div class="completion-header">
+      <span class="completion-label">Profile Completeness</span>
+      <span class="completion-pct">{{ rs.completionPct() }}%</span>
+    </div>
+    <div class="completion-track">
+      <div class="completion-fill"
+        [style.width.%]="rs.completionPct()"
+        [style.background]="rs.completionPct() >= 80 ? '#22c55e' : rs.completionPct() >= 50 ? '#6366f1' : '#f59e0b'">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Quick Stats ─────────────────────────────────── -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-value">{{ rs.wordCount() }}</span>
+      <span class="stat-label">Words</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-value">{{ rs.readingTime() }}<small>min</small></span>
+      <span class="stat-label">Read time</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-value">{{ rs.foundVerbs().length }}</span>
+      <span class="stat-label">Action verbs</span>
+    </div>
+  </div>
+
+  <!-- ── Keywords Found ─────────────────────────────── -->
+  @if (rs.foundKeywords().length > 0) {
+    <div class="kw-section">
+      <p class="kw-title">✅ Keywords found</p>
+      <div class="kw-chips">
+        @for (kw of rs.foundKeywords(); track kw) {
+          <span class="kw-chip kw-chip--found">{{ kw }}</span>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- ── Missing Verbs ──────────────────────────────── -->
+  @if (rs.missingVerbs().length > 0) {
+    <div class="kw-section">
+      <p class="kw-title">💡 Add these action verbs</p>
+      <div class="kw-chips">
+        @for (v of rs.missingVerbs(); track v) {
+          <span class="kw-chip kw-chip--missing">{{ v }}</span>
+        }
+      </div>
+    </div>
+  }
+
+</div>

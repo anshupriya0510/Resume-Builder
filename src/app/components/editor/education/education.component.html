@@ -1,0 +1,57 @@
+<div class="edu-list">
+  @for (ctrl of educationArray.controls; track $index) {
+    <div class="edu-card" [class.edu-card--open]="expandedIndex() === $index">
+      <div class="edu-card-header" (click)="toggle($index)">
+        <div class="edu-summary">
+          <span class="edu-school">{{ getGroup($index).get('school')?.value || 'Institution Name' }}</span>
+          <span class="edu-degree">{{ getGroup($index).get('degree')?.value || 'Degree' }}</span>
+        </div>
+        <div class="edu-actions">
+          @if (educationArray.length > 1) {
+            <button type="button" class="btn-icon-sm"
+              (click)="$event.stopPropagation(); rs.removeEducation($index)">✕</button>
+          }
+          <span class="chevron" [class.chevron--open]="expandedIndex() === $index">›</span>
+        </div>
+      </div>
+
+      @if (expandedIndex() === $index) {
+        <div class="edu-card-body" [formGroup]="getGroup($index)">
+          <div class="field-grid">
+            <div class="field full">
+              <label [for]="'school-' + $index">School / University</label>
+              <input [id]="'school-' + $index" type="text" formControlName="school" placeholder="MIT" />
+            </div>
+            <div class="field">
+              <label [for]="'degree-' + $index">Degree</label>
+              <select [id]="'degree-' + $index" formControlName="degree">
+                <option value="">Select degree</option>
+                @for (d of degreeOptions; track d) {
+                  <option [value]="d">{{ d }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label [for]="'field-' + $index">Field of Study</label>
+              <input [id]="'field-' + $index" type="text" formControlName="field" placeholder="Computer Science" />
+            </div>
+            <div class="field">
+              <label [for]="'year-' + $index">Graduation Year</label>
+              <select [id]="'year-' + $index" formControlName="graduationYear">
+                <option value="">Select year</option>
+                @for (y of years; track y) {
+                  <option [value]="y">{{ y }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label [for]="'gpa-' + $index">GPA (optional)</label>
+              <input [id]="'gpa-' + $index" type="text" formControlName="gpa" placeholder="3.8 / 4.0" />
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+  <button type="button" class="btn-add-entry" (click)="rs.addEducation()">+ Add Education</button>
+</div>

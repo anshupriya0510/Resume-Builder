@@ -1,0 +1,30 @@
+<!-- app.component.html — ResumeCraft Shell Layout -->
+
+<!-- App Header -->
+<header class="app-header">
+  <div class="header-brand">
+    <span class="brand-icon">✦</span>
+    <span class="brand-name">ResumeCraft</span>
+    <span class="brand-tag">Angular 20 · Reactive Forms + Signals</span>
+  </div>
+</header>
+
+<!-- Three-column workspace -->
+<main class="workspace">
+
+  <!-- Left: Editor panel -->
+  <aside class="panel panel--editor">
+    <app-editor />
+  </aside>
+
+  <!-- Center: Live preview -->
+  <section class="panel panel--preview">
+    <app-preview />
+  </section>
+
+  <!-- Right: Metrics sidebar -->
+  <aside class="panel panel--metrics">
+    <app-metrics />
+  </aside>
+
+</main>

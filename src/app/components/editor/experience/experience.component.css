@@ -1,0 +1,145 @@
+.exp-list { display: flex; flex-direction: column; gap: 10px; }
+
+.exp-card {
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.exp-card--open {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px var(--clr-accent-ring);
+}
+
+.exp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  cursor: pointer;
+  background: var(--clr-surface);
+  user-select: none;
+  transition: background 0.15s;
+}
+.exp-card-header:hover { background: var(--clr-surface-2); }
+
+.exp-card-summary { display: flex; flex-direction: column; gap: 2px; }
+.exp-role    { font-size: 0.88rem; font-weight: 600; color: var(--clr-text); }
+.exp-company { font-size: 0.78rem; color: var(--clr-muted); }
+
+.exp-card-actions { display: flex; align-items: center; gap: 8px; }
+
+.chevron {
+  font-size: 1.2rem;
+  color: var(--clr-muted);
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+.chevron--open { transform: rotate(90deg); }
+
+.exp-card-body {
+  padding: 16px;
+  border-top: 1px solid var(--clr-border);
+  background: var(--clr-input-bg);
+  animation: fadeBody 0.2s ease;
+}
+@keyframes fadeBody {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.dates-field { grid-column: 1 / -1; }
+.field label { font-size: 0.75rem; font-weight: 600; color: var(--clr-label); }
+.field input, .field select {
+  padding: 9px 12px;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-family: inherit;
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field input:focus { border-color: var(--clr-accent); box-shadow: 0 0 0 3px var(--clr-accent-ring); }
+
+.dates-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dates-row input[type="month"] { flex: 1; min-width: 130px; }
+.dates-sep { color: var(--clr-muted); font-size: 1.1rem; }
+.present-badge {
+  padding: 4px 12px;
+  background: var(--clr-accent-ring);
+  color: var(--clr-accent);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.checkbox-label { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--clr-muted); margin-top: 6px; cursor: pointer; }
+.checkbox-label input[type="checkbox"] { accent-color: var(--clr-accent); width: 14px; height: 14px; }
+
+/* Bullets */
+.bullets-section { margin-top: 4px; }
+.bullets-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--clr-label); margin-bottom: 4px; }
+.bullets-hint  { font-size: 0.72rem; color: var(--clr-muted); margin-bottom: 10px; }
+.bullet-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.bullet-dot { color: var(--clr-accent); font-size: 0.85rem; flex-shrink: 0; }
+.bullet-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-family: inherit;
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  outline: none;
+}
+.bullet-input:focus { border-color: var(--clr-accent); box-shadow: 0 0 0 3px var(--clr-accent-ring); }
+
+/* Buttons */
+.btn-icon-sm {
+  width: 24px; height: 24px;
+  border: none; border-radius: 4px;
+  background: var(--clr-surface-2);
+  color: var(--clr-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-icon-sm:hover { background: #fee2e2; color: var(--clr-danger); }
+.btn-danger:hover  { background: #fee2e2; color: var(--clr-danger); }
+
+.btn-add-bullet {
+  font-size: 0.78rem;
+  color: var(--clr-accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+.btn-add-bullet:hover { opacity: 0.7; }
+
+.btn-add-entry {
+  padding: 10px;
+  border: 1.5px dashed var(--clr-border);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--clr-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-add-entry:hover { border-color: var(--clr-accent); background: var(--clr-accent-ring); }

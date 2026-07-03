@@ -1,0 +1,164 @@
+<div class="preview-shell">
+  <!-- Toolbar -->
+  <div class="preview-toolbar">
+    <span class="preview-toolbar-label">Live Preview</span>
+    <button class="btn-download" (click)="downloadPdf()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download PDF
+    </button>
+  </div>
+
+  <!-- Paper -->
+  <div class="paper" id="resume-paper">
+
+    <!-- Header -->
+    <header class="resume-header">
+      @if (resume()?.personal?.fullName) {
+        <h1 class="resume-name">{{ resume()?.personal?.fullName }}</h1>
+      } @else {
+        <h1 class="resume-name placeholder-text">Your Name</h1>
+      }
+
+      @if (resume()?.personal?.tagline) {
+        <p class="resume-tagline">{{ resume()?.personal?.tagline }}</p>
+      }
+
+      <div class="resume-contact">
+        @if (resume()?.personal?.email) {
+          <span>✉ {{ resume()?.personal?.email }}</span>
+        }
+        @if (resume()?.personal?.phone) {
+          <span>📞 {{ resume()?.personal?.phone }}</span>
+        }
+        @if (resume()?.personal?.location) {
+          <span>📍 {{ resume()?.personal?.location }}</span>
+        }
+        @if (resume()?.personal?.linkedin) {
+          <span>🔗 {{ resume()?.personal?.linkedin }}</span>
+        }
+        @if (resume()?.personal?.website) {
+          <span>🌐 {{ resume()?.personal?.website }}</span>
+        }
+      </div>
+    </header>
+
+    <!-- Summary -->
+    @if (resume()?.summary?.trim()) {
+      <section class="resume-section">
+        <h2 class="section-title">Summary</h2>
+        <div class="section-rule"></div>
+        <p class="resume-summary">{{ resume()?.summary }}</p>
+      </section>
+    }
+
+    <!-- Experience — uses computed hasExperience() flag (no arrow fn in template) -->
+    @if (hasExperience()) {
+      <section class="resume-section">
+        <h2 class="section-title">Experience</h2>
+        <div class="section-rule"></div>
+        @for (exp of resume()?.experience ?? []; track $index) {
+          @if (exp?.company || exp?.role) {
+            <div class="exp-entry">
+              <div class="exp-entry-header">
+                <div>
+                  <span class="exp-entry-role">{{ exp?.role }}</span>
+                  @if (exp?.company) { <span class="exp-entry-company"> · {{ exp?.company }}</span> }
+                </div>
+                <span class="exp-entry-dates">
+                  {{ exp?.startDate }}
+                  @if (exp?.current) { – Present }
+                  @else if (exp?.endDate) { – {{ exp?.endDate }} }
+                </span>
+              </div>
+              @if (exp?.location) {
+                <p class="exp-entry-location">{{ exp?.location }}</p>
+              }
+              @if (nonEmptyBullets(exp?.bullets).length > 0) {
+                <ul class="exp-bullets">
+                  @for (b of nonEmptyBullets(exp?.bullets); track b) {
+                    <li>{{ b }}</li>
+                  }
+                </ul>
+              }
+            </div>
+          }
+        }
+      </section>
+    }
+
+    <!-- Education -->
+    @if (hasEducation()) {
+      <section class="resume-section">
+        <h2 class="section-title">Education</h2>
+        <div class="section-rule"></div>
+        @for (edu of resume()?.education ?? []; track $index) {
+          @if (edu?.school) {
+            <div class="edu-entry">
+              <div class="edu-entry-header">
+                <div>
+                  <span class="edu-school">{{ edu?.school }}</span>
+                  @if (edu?.degree) { <span class="edu-degree"> · {{ edu?.degree }}</span> }
+                  @if (edu?.field)  { <span class="edu-field"> in {{ edu?.field }}</span>  }
+                </div>
+                @if (edu?.graduationYear) {
+                  <span class="edu-year">{{ edu?.graduationYear }}</span>
+                }
+              </div>
+              @if (edu?.gpa) {
+                <p class="edu-gpa">GPA: {{ edu?.gpa }}</p>
+              }
+            </div>
+          }
+        }
+      </section>
+    }
+
+    <!-- Skills -->
+    @if (hasSkills()) {
+      <section class="resume-section">
+        <h2 class="section-title">Skills</h2>
+        <div class="section-rule"></div>
+        <div class="skills-preview-row">
+          @for (sk of resume()?.skills ?? []; track $index) {
+            @if (sk?.name) {
+              <span class="skill-preview-chip">{{ sk?.name }}</span>
+            }
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Projects -->
+    @if (hasProjects()) {
+      <section class="resume-section">
+        <h2 class="section-title">Projects</h2>
+        <div class="section-rule"></div>
+        @for (proj of resume()?.projects ?? []; track $index) {
+          @if (proj?.name) {
+            <div class="proj-entry">
+              <div class="proj-entry-header">
+                <span class="proj-name">{{ proj?.name }}</span>
+                @if (proj?.url) { <span class="proj-url">{{ proj?.url }}</span> }
+              </div>
+              @if (proj?.tech)        { <p class="proj-tech">{{ proj?.tech }}</p>        }
+              @if (proj?.description) { <p class="proj-desc">{{ proj?.description }}</p> }
+            </div>
+          }
+        }
+      </section>
+    }
+
+    <!-- Empty state -->
+    @if (isEmpty()) {
+      <div class="empty-state">
+        <span class="empty-icon">📄</span>
+        <p>Fill in the form on the left to see your resume appear here in real time.</p>
+      </div>
+    }
+
+  </div><!-- /paper -->
+</div>

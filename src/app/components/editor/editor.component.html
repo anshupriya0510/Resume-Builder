@@ -1,0 +1,45 @@
+<div class="editor-shell">
+
+  <!-- Section Tab Nav -->
+  <nav class="section-tabs" role="tablist">
+    @for (s of sections; track s.id) {
+      <button
+        class="tab-btn"
+        role="tab"
+        [class.tab-btn--active]="activeSection() === s.id"
+        [attr.aria-selected]="activeSection() === s.id"
+        (click)="setSection(s.id)"
+      >
+        <span class="tab-icon">{{ s.icon }}</span>
+        <span class="tab-label">{{ s.label }}</span>
+        @if (isSectionDone(s.id)) {
+          <span class="tab-check" title="Section complete">✓</span>
+        }
+      </button>
+    }
+  </nav>
+
+  <!-- Section Body -->
+  <div class="section-body" [formGroup]="rs.form">
+    <div class="section-card">
+      @switch (activeSection()) {
+        @case ('personal') {
+          <app-personal-info />
+        }
+        @case ('summary') {
+          <app-summary />
+        }
+        @case ('experience') {
+          <app-experience />
+        }
+        @case ('education') {
+          <app-education />
+        }
+        @case ('skills') {
+          <app-skills />
+        }
+      }
+    </div>
+  </div>
+
+</div>
